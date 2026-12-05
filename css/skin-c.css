@@ -1037,3 +1037,330 @@ html[data-theme="c"][data-mode="dark"] .hero-block .city-btn {
 html[data-theme="c"] .wx-now b { color: var(--text); }
 html[data-theme="c"][data-mode="dark"] .wx-now b { color: #F2F0EC; }
 
+
+
+/* ============================================================
+   三个入口：横排大按钮
+   ------------------------------------------------------------
+   原来是竖排三条、每条里塞「编号 + 标题 + 描述 + 箭头」。
+   现在改成三个等宽的横排块，只留四字大字，竖着分两行写。
+   悬停时整块反色（米白 → 黑底米白字），下方浮出「点击前往」。
+   ============================================================ */
+
+/* ---------- 横向铺满 ---------- */
+html[data-theme="c"] .pw-row {
+  flex-direction: row;
+  gap: 14px;
+}
+
+/* ---------- 每一块：整块都是链接，内容居中竖排 ---------- */
+html[data-theme="c"] .pw {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 18px 16px;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .22s ease, color .22s ease, border-color .22s ease;
+}
+
+/* 悬停：整块反色 */
+html[data-theme="c"] .pw:hover,
+html[data-theme="c"] .pw:focus-visible {
+  background: var(--text);
+  color: var(--surface);
+  border-color: var(--text);
+  outline: none;
+}
+
+/* ---------- 编号 ---------- */
+html[data-theme="c"] .pw-num {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  font-size: 11.5px;
+  letter-spacing: 1px;
+  color: var(--text-3);
+  transition: color .22s;
+}
+html[data-theme="c"] .pw:hover .pw-num {
+  color: var(--surface);
+  opacity: .55;
+}
+
+/* ---------- 四字大字：竖着分两行 ---------- */
+html[data-theme="c"] .pw-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  font-size: clamp(26px, 2.3vw, 40px);
+  font-weight: 800;
+  letter-spacing: 5px;
+  line-height: 1.16;
+  /* letter-spacing 会在最后一个字后面也加一段，补回来保证视觉居中 */
+  text-indent: 5px;
+}
+
+/* ---------- 悬停提示：一直占位，只改透明度，避免出现时把块撑高 ---------- */
+html[data-theme="c"] .pw-tip {
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  opacity: 0;
+  transition: opacity .22s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+html[data-theme="c"] .pw:hover .pw-tip,
+html[data-theme="c"] .pw:focus-visible .pw-tip {
+  opacity: .8;
+}
+
+/* ---------- 旧结构留下的元素（描述 / 列表 / 箭头）一并藏掉 ---------- */
+html[data-theme="c"] .pw-head,
+html[data-theme="c"] .pw-sub,
+html[data-theme="c"] .pw-list,
+html[data-theme="c"] .pw-chips,
+html[data-theme="c"] .pw-go {
+  display: none !important;
+}
+
+
+
+/* ============================================================
+   站名 + 署名：整体搬到顶栏左侧
+   ------------------------------------------------------------
+   原来「启航」是中间区那个大标题（用 ::before 伪元素造出来的），
+   署名藏在顶栏一个被 display: none 的 span 里，等于没显示。
+   现在把两者合成一块：顶栏左侧「启航」+ 右边一个竖排的署名框，
+   中间区不再重复写站名。
+   ============================================================ */
+
+/* ---------- 顶栏左侧的品牌块：显示出来 ---------- */
+html[data-theme="c"] .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+html[data-theme="c"] .brand-mark {
+  display: none;      /* 那个「启」字方块在顶栏里太占地方，去掉 */
+}
+
+html[data-theme="c"] .brand-text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 站名 */
+html[data-theme="c"] .brand-text strong {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* 右侧的竖排署名框 */
+html[data-theme="c"] .brand-credit {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border-strong);
+}
+
+html[data-theme="c"] .brand-credit i {
+  font-style: normal;
+  font-size: 9.5px;
+  line-height: 1.5;
+  letter-spacing: .3px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+/* ---------- 中间区：不再重复写站名 ----------
+   顶栏已经有「启航」了，中间再放一个一样的大字就重复。
+   中间区保留日期和时间，字号相应放大，撑住原来的视觉重量。 */
+html[data-theme="c"] .hb-h1 {
+  display: none;
+}
+
+html[data-theme="c"] .hb-date {
+  font-size: clamp(15px, 1.15vw, 19px);
+  font-weight: 600;
+  letter-spacing: .5px;
+  margin: 0 0 6px;
+}
+
+html[data-theme="c"] .hb-clock {
+  margin: 0;
+}
+
+html[data-theme="c"] .hb-clock .clock {
+  font-size: clamp(40px, 3.2vw, 62px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+
+
+/* ============================================================
+   顶栏加高，给「站名 + 三行署名」腾出空间
+   ------------------------------------------------------------
+   原来顶栏 66px，只够放一个站名。现在左边塞了站名 + 三行署名，
+   66px 里挤得太扁，字都糊在一起了。
+   加高到 88px，三行署名各 1.5 倍行高正好排开。
+   ============================================================ */
+html[data-theme="c"] {
+  --topbar-h: 88px;
+}
+
+html[data-theme="c"] .topbar {
+  height: var(--topbar-h);
+}
+
+html[data-theme="c"] .topbar-inner {
+  height: 100%;
+  align-items: center;
+}
+
+/* 站名和署名整体垂直居中 */
+html[data-theme="c"] .brand {
+  align-items: center;
+  gap: 12px;
+}
+
+/* 站名稍大一点，和右边三行小字拉开层次 */
+html[data-theme="c"] .brand-text strong {
+  font-size: 19px;
+  letter-spacing: 4px;
+}
+
+/* 署名三行：字号提一档，行高放开，不再挤成一条 */
+html[data-theme="c"] .brand-credit {
+  gap: 2px;
+  padding-left: 14px;
+}
+
+html[data-theme="c"] .brand-credit i {
+  font-size: 10.5px;
+  line-height: 1.55;
+  letter-spacing: .4px;
+  color: var(--text-2);
+}
+
+
+/* ---- 三个入口的高度 ----
+   横排之后如果继续 flex: 1，每块会吃掉剩余的全部高度，
+   变成三根竖长条（手机上尤其明显，一块能有 300px 高）。
+   参考图里三块是紧凑的横条，这里给一个上限，内容居中。 */
+html[data-theme="c"] .pw-row {
+  flex: 0 1 auto;
+  max-height: 168px;
+  min-height: 120px;
+}
+
+
+/* ============================================================
+   桌面端收尾（只影响电脑，不碰手机）
+   ============================================================ */
+
+/* ---------- 一、启航挪到署名左侧，字号加大 ----------
+   .brand-text 基础是 flex-direction: column —— 站名在上、署名在下。
+   改成 row 之后两者并排，中间那条竖线就是署名的左边框。 */
+html[data-theme="c"] .brand-text {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+html[data-theme="c"] .brand-text strong {
+  font-size: 30px;
+  letter-spacing: 5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* 署名三行再往上提一档，和 30px 的站名配得上 */
+html[data-theme="c"] .brand-credit {
+  margin-top: 0;
+  gap: 3px;
+  padding-left: 16px;
+}
+
+html[data-theme="c"] .brand-credit i {
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .3px;
+}
+
+/* 顶栏跟着加高，30px 站名 + 三行 16.5px 署名需要空间 */
+html[data-theme="c"] {
+  --topbar-h: 96px;
+}
+html[data-theme="c"] .topbar {
+  height: 96px;
+}
+
+/* ---------- 二、顶部导航只留「首页」，字号加大 ---------- */
+html[data-theme="c"] .skin-nav {
+  gap: 0;
+}
+
+html[data-theme="c"] .skin-nav a {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 6px 4px;
+}
+
+/* 除了第一个（首页），其余全隐藏 */
+html[data-theme="c"] .skin-nav a:nth-child(n+2) {
+  display: none;
+}
+
+/* ---------- 三、三个入口：上下撑满，字号放大 ---------- */
+html[data-theme="c"] .pw-row {
+  flex: 1 1 0;
+  max-height: none;
+  min-height: 0;
+}
+
+html[data-theme="c"] .pw {
+  padding: 20px 16px;
+}
+
+html[data-theme="c"] .pw-name {
+  font-size: clamp(40px, 3.6vw, 64px);
+  letter-spacing: 8px;
+  text-indent: 8px;
+  line-height: 1.12;
+}
+
+html[data-theme="c"] .pw-tip {
+  margin-top: 14px;
+  font-size: 13.5px;
+  letter-spacing: 3px;
+}
+
+/* ---------- 四、去掉编号 ---------- */
+html[data-theme="c"] .pw-num {
+  display: none;
+}
+

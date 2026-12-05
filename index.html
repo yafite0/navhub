@@ -7,10 +7,9 @@
 <meta name="description" content="常用网站导航页：常用直达、分类浏览、快速搜索，还有天气、便签待办和单位换算小工具。" />
 <meta name="theme-color" content="#4D6BFE" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-<link rel="stylesheet" href="css/style.css?v=20261027r" />
-<link rel="stylesheet" href="css/skin-b.css?v=20261027r" />
-<link rel="stylesheet" href="css/skin-c.css?v=20261027r" />
-<link rel="stylesheet" href="css/mobile.css?v=20261027r" media="(max-width: 600px)" />
+<link rel="stylesheet" href="css/style.css?v=20261128c" />
+<link rel="stylesheet" href="css/skin-c.css?v=20261128c" />
+<link rel="stylesheet" href="css/mobile.css?v=20261128c" media="(max-width: 600px)" />
 
 
 </head>
@@ -119,102 +118,24 @@
     <!-- ② 预设 | ③ 工具 -->
     <div class="pw-row">
 
-      <section class="pw pw-preset">
-        <div class="pw-head">
-          <h2>预设</h2>
-        </div>
-        <p class="pw-sub">专业提示词，把网页 AI 变成专业工具。</p>
-        <div class="pw-chips" id="presetChips"></div>
-        <a class="pw-go" href="translate.html">更多提示词</a>
-      </section>
+      <a class="pw pw-sites" href="sites.html">
+        <span class="pw-num">01</span>
+        <span class="pw-name"><span>官网</span><span>直达</span></span>
+        <span class="pw-tip">点击前往</span>
+      </a>
 
-      <!-- ③ 官网：和上面两块同一级的第三个入口。
-           之前「更多官网」是右角那条竖按钮，和这两块不是一个分量；
-           两套皮肤里都要求三个入口并列，这里补上第三块。 -->
-      <section class="pw pw-sites">
-        <div class="pw-head">
-          <h2>官网</h2>
-        </div>
-        <p class="pw-sub">常用官网，按分类浏览。</p>
-        <ul class="pw-list">
-          <li>常用软件 · AI 工具</li>
-          <li>游戏 · 在线翻译</li>
-          <li>每个都标了国内 / 国外</li>
-        </ul>
-        <a class="pw-go" href="sites.html">更多官网</a>
-      </section>
+      <a class="pw pw-tool" href="tools.html">
+        <span class="pw-num">02</span>
+        <span class="pw-name"><span>实用</span><span>工具</span></span>
+        <span class="pw-tip">点击前往</span>
+      </a>
 
-      <section class="pw pw-tool">
-        <div class="pw-head">
-          <h2>工具</h2>
-        </div>
-        <p class="pw-sub">本地小工具，安全性高，不用反复跳转。</p>
-        <div class="pw-chips">
+      <a class="pw pw-preset" href="translate.html">
+        <span class="pw-num">03</span>
+        <span class="pw-name"><span>AI</span><span>预设</span></span>
+        <span class="pw-tip">点击前往</span>
+      </a>
 
-          <a class="pw-chip" href="tools.html?tool=unit">
-            <span class="pw-chip-ico">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 8.5h13M14 5.5l3 3-3 3M20 15.5H7M10 12.5l-3 3 3 3"/>
-              </svg>
-            </span>
-            单位 / 汇率换算
-          </a>
-
-          <a class="pw-chip" href="tools.html?tool=counter">
-            <span class="pw-chip-ico">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 6h16M4 12h10M4 18h7"/>
-              </svg>
-            </span>
-            字数统计
-          </a>
-
-          <a class="pw-chip" href="tools.html?tool=specs">
-            <span class="pw-chip-ico">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M8 20h8M12 16v4"/>
-              </svg>
-            </span>
-            驱动工具
-          </a>
-
-          <a class="pw-chip" href="tools.html?tool=shortcut">
-            <span class="pw-chip-ico">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3.5v11M8 10.5l4 4 4-4"/><path d="M4.5 17v2A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-2"/>
-              </svg>
-            </span>
-            生成桌面快捷方式
-          </a>
-
-          <a class="pw-chip" href="qr.html">
-            <span class="pw-chip-ico">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/>
-                <rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/>
-                <rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/>
-                <path d="M13.5 13.5h3.5v3.5h-3.5zM20 13.5h.5M13.5 20h3.5M20 17.5v2.5"/>
-              </svg>
-            </span>
-            二维码生成
-          </a>
-
-          <a class="pw-chip" href="tools.html?tool=newpc">
-            <span class="pw-chip-ico">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M2 19h20"/>
-              </svg>
-            </span>
-            新机预设
-          </a>
-
-          <!-- 「分享海报」的入口撤了：那个工具是给我们自己宣传本站用的，
-               不属于「方便用户使用的小工具」。工具本身还留着（tools.html?tool=share），
-               需要的时候直接开那个地址就行。 -->
-
-        </div>
-        <a class="pw-go" href="tools.html?tool=unit">更多工具</a>
-      </section>
     </div>
   </div>
 
@@ -357,13 +278,13 @@
 </div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="js/data.js?v=20261027r"></script>
-<script src="js/seek.js?v=20261027r"></script>
-<script src="js/pinyin.js?v=20261027r"></script>
-<script src="js/risky.js?v=20261027r"></script>
-<script src="js/favs.js?v=20261027r"></script>
-<script src="js/app.js?v=20261027r"></script>
-<script src="js/widgets.js?v=20261027r"></script>
-<script src="js/topbar.js?v=20261027r"></script>
+<script src="js/data.js?v=20261128c"></script>
+<script src="js/seek.js?v=20261128c"></script>
+<script src="js/pinyin.js?v=20261128c"></script>
+<script src="js/risky.js?v=20261128c"></script>
+<script src="js/favs.js?v=20261128c"></script>
+<script src="js/app.js?v=20261128c"></script>
+<script src="js/widgets.js?v=20261128c"></script>
+<script src="js/topbar.js?v=20261128c"></script>
 </body>
 </html>

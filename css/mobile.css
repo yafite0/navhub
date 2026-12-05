@@ -817,3 +817,57 @@ html[data-theme="c"] .as-cat-head { display: none !important; }
 /* 组和组之间的空隙也收掉，不然会留一条没来由的空白 */
 html[data-theme="c"] .as-cat { margin-bottom: 0 !important; }
 html[data-theme="c"] .as-grid { gap: 12px; }
+
+
+/* ============================================================
+
+/* ============================================================
+   手机端：品牌块单独按手机尺寸排（不影响桌面）
+   ------------------------------------------------------------
+   桌面把「启航」放大到 30px、和署名叫并排。
+   手机上横向放不下这个组合，改回上下结构、字号收回正常档。
+   ============================================================ */
+html[data-theme="c"] .topbar {
+  height: 76px;
+}
+
+html[data-theme="c"] .brand-text {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+html[data-theme="c"] .brand-text strong {
+  font-size: 16px;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+html[data-theme="c"] .brand-credit {
+  margin-top: 1px;
+  gap: 0;
+  padding-left: 0;
+  border-left: 0;
+}
+
+html[data-theme="c"] .brand-credit i {
+  font-size: 8.5px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+/* 手机端导航字号也收回正常档，26px 在窄屏放不下 */
+html[data-theme="c"] .skin-nav a {
+  font-size: 20px;
+  padding: 4px 2px;
+}
+
+
+/* 手机端顶栏再高 6px，让「代码编写」那一行完整露出 */
+html[data-theme="c"] .topbar {
+  height: 82px;
+}
+html[data-theme="c"] .brand-credit i {
+  font-size: 8px;
+  line-height: 1.4;
+}

@@ -53,11 +53,10 @@
         '</a>' +
         /* 三个界面预设。放在 logo 右边 —— 左上角是最先看到的位置，
            而且这三个按钮是「换整套界面」这种大动作，值得占这个位置。 */
+        /* 只留「首页」。另外三个页面在首页底部都有大块入口，
+           顶栏重复一遍没意义，站名放大后横向也不够用。 */
         '<nav class="skin-nav" aria-label="主导航">' +
           '<a href="index.html" class="is-on">首页</a>' +
-          '<a href="sites.html">其他网页</a>' +
-          '<a href="tools.html">工具</a>' +
-          '<a href="translate.html">预设</a>' +
         '</nav>' +
 
         '<div class="top-actions">' +
@@ -74,12 +73,6 @@
         '<div class="top-right">' +
           /* 界面切换：做成和「设置」同级的一个独立图标按钮，
              点开是一个独立面板，里面三张卡片垂直排列。 */
-          '<button id="skinOpen" class="icon-btn" type="button" title="切换界面" aria-label="切换界面" aria-expanded="false">' +
-            '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
-              '<rect x="3.5" y="4" width="17" height="5" rx="1.2"/><rect x="3.5" y="11.5" width="17" height="3" rx="1"/>' +
-              '<rect x="3.5" y="16.5" width="17" height="3.5" rx="1"/>' +
-            '</svg>' +
-          '</button>' +
           /* 昼 / 夜：和界面按钮同级、同尺寸。只换配色，布局不动。 */
           '<button id="modeBtn" class="icon-btn" type="button" title="切换白天 / 黑夜" aria-label="切换白天黑夜">' +
             '<svg class="ico-day" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">' +
@@ -101,31 +94,17 @@
   }
 
   /* ---------- 最后更新时间 ----------
-     只显示日期 + 一个粗颗粒的「多久之前」（一天内 / 一周内 / 一月内 / 一年内）。
-     不到一小时、几小时前这种太细的说法没必要 —— 顶栏这是给人一个
-     「这站还在维护」的印象，不是给人对表的。 */
+     只报日期，不附带「一天内 / 一周内」这类相对说法。
+     那种描述隔几天就得跟着改，而且「一年内」容易被读成「承诺一年内更新」。 */
   function paintUpdated() {
     var box = $('updatedBox'), txt = $('updatedText');
     if (!box || !txt || !CFG.lastUpdated) return;
 
     var raw = String(CFG.lastUpdated);
-    var day = 86400000;
-    var d = new Date(raw.replace(/-/g, '/'));
+    var line = /^\d{4}-\d{2}-\d{2}/.test(raw)
+      ? '最后更新 ' + raw.slice(0, 10)
+      : '最后更新 ' + raw;
 
-    if (isNaN(d.getTime())) {
-      txt.textContent = '最后更新 ' + raw;
-      box.hidden = false;
-      return;
-    }
-
-    var diff = Date.now() - d.getTime();
-    var ago = diff < day ? '一天内'
-      : diff < day * 7 ? '一周内'
-        : diff < day * 30 ? '一月内'
-          : diff < day * 365 ? '一年内'
-            : '一年前';
-
-    var line = '最后更新 ' + raw.slice(0, 10) + '（' + ago + '）';
     txt.textContent = line;
     box.hidden = false;
 
@@ -193,14 +172,9 @@
     '</div>';
   }
 
-  function normSkin(v) {
-    /* 「先进工业」暂时下架（那个界面还没做完）。
-       localStorage 里如果还留着 'dark'，一律回落到经典色块，
-       不然访问者会停在一个选不回来的界面上。 */
-    if (v === 'dark') return 'blue';
-    if (v === 'c') return 'c';         /* 简约档案 */
-    if (v === 'blue') return 'blue';   /* 经典色块 */
-    return 'blue';                     /* 默认、以及旧版本残留的 'light' */
+    /* 只剩一套布局，任何值都归一到 c */
+  function normSkin() {
+    return 'c';
   }
   /* ---------- 昼 / 夜 ---------- */
   var MODE_KEY = 'navhub.mode';
@@ -232,12 +206,14 @@
 
 
   function initTheme() {
-    var saved = null;
-    try { saved = localStorage.getItem(THEME_KEY); } catch (e) { }
-    applyTheme(normSkin(saved), false);
+    /* 只用简约档案这一套。经典色块和先进工业已移除，
+       不再读 localStorage 里存过的旧值 —— 否则老用户会一直停在已删掉的皮肤上。 */
+    applyTheme('c', false);
+    try { localStorage.setItem(THEME_KEY, 'c'); } catch (e) { }
 
     var mask = $('skinMask');
     var openBtn = $('skinOpen');
+    /* 切换面板也一起去掉了，按钮都撤了留着面板没意义 */
     if (!mask || !openBtn) return;
 
     /* 面板要盖住整页，挂在 topbar 里会被 header 的层叠上下文限制住 */

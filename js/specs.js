@@ -184,12 +184,22 @@
       plat = 'macOS';
     }
 
-    /* UA-CH 能给出更准的版本（Windows 11 会是 13 以上） */
+    /* UA-CH 能给出更准的版本（Windows 11 会是 13 以上）
+       —— 但这个接口在部分环境下会「挂起」：既不 resolve 也不 reject，
+          .catch() 也救不回来。所以加一个 600ms 的超时，超时就用 UA 里的信息，
+          宁可版本号不够准，也不能让整页卡在「检测中…」。 */
     var p = Promise.resolve('');
     if (uad && uad.getHighEntropyValues) {
-      p = uad.getHighEntropyValues(['platformVersion']).then(function (v) {
-        return (v && v.platformVersion) || '';
-      }).catch(function () { return ''; });
+      p = Promise.race([
+        uad.getHighEntropyValues(['platformVersion'])
+          .then(function (v) {
+            return (v && v.platformVersion) || '';
+          })
+          .catch(function () { return ''; }),
+        new Promise(function (res) {
+          setTimeout(function () { res(''); }, 600);
+        })
+      ]);
     }
 
     return p.then(function (pv) {
@@ -255,7 +265,14 @@
     var gpu = readGPU();
     var osP = readOS();
 
-    return osP.then(function (os) {
+    /* 整个采集过程最多等 2.5 秒。
+       任何一个环节挂起（浏览器的某些接口真的会），都不能让页面停在「检测中…」。
+       超时的话下面的 .catch() 会把界面切成「检测失败」，至少用户知道发生了什么。 */
+    var timeout = new Promise(function (res, rej) {
+      setTimeout(function () { rej(new Error('检测超时')); }, 2500);
+    });
+
+    return Promise.race([osP, timeout]).then(function (os) {
       var mem = readMemory();
       var scr = readScreen();
       var br = readBrowser();
@@ -372,6 +389,7 @@
   }
 
   function render(d) {
+    clearRetry();
     var gpuEl = $('specGpu');
     var subEl = $('specGpuSub');
     var drvEl = $('specDrv');
@@ -442,6 +460,32 @@
     lastText = lines.join('\n');
   }
 
+  /* ---------- 重试 ----------
+     超时或读取失败之后，给用户一个「再来一次」的出口，
+     不然界面就死在「检测失败」上，只能刷新整页。 */
+  function clearRetry() {
+    var old = document.getElementById('specRetry');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+  }
+
+  function showRetry() {
+    clearRetry();
+    var gpuEl = $('specGpu');
+    if (!gpuEl || !gpuEl.parentNode) return;
+
+    var btn = document.createElement('button');
+    btn.id = 'specRetry';
+    btn.type = 'button';
+    btn.className = 'spec-retry';
+    btn.textContent = '重新检测';
+    btn.addEventListener('click', function () {
+      clearRetry();
+      run();
+    });
+
+    gpuEl.parentNode.appendChild(btn);
+  }
+
   function run() {
     var gpuEl = $('specGpu');
     var subEl = $('specGpuSub');
@@ -450,9 +494,16 @@
     if (subEl) subEl.textContent = '';
     if (listEl) listEl.textContent = '';
 
-    collect().then(render).catch(function () {
+    clearRetry();
+
+    collect().then(render).catch(function (err) {
       if (gpuEl) gpuEl.textContent = '检测失败';
-      if (subEl) subEl.textContent = '浏览器拒绝了这次读取，可以换个浏览器再试';
+      if (subEl) {
+        subEl.textContent = (err && err.message === '检测超时')
+          ? '浏览器在 2.5 秒内没有回应，可能是接口被拦了'
+          : '这次读取没成功，可以点下面的按钮再试一次';
+      }
+      showRetry();
     });
   }
 
